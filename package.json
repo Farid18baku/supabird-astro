@@ -1,0 +1,64 @@
+{
+  "name": "@supabird/astro",
+  "version": "0.1.0",
+  "description": "Astro integration that saves a SupaBird draft for each new blog post when your site builds.",
+  "type": "module",
+  "license": "MIT",
+  "author": "SupaBird (https://supabird.io)",
+  "homepage": "https://supabird.io",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Farid18baku/supabird-astro.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Farid18baku/supabird-astro/issues"
+  },
+  "keywords": [
+    "astro-integration",
+    "withastro",
+    "astro",
+    "utilities",
+    "seo",
+    "supabird",
+    "social-media",
+    "blog",
+    "x",
+    "linkedin"
+  ],
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsup src/index.ts --format esm --dts --clean --target node22",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "peerDependencies": {
+    "astro": ">=5"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "astro": "^7.5.3",
+    "tsup": "^9.0.0",
+    "typescript": "~6.0",
+    "vitest": "^5.1.2"
+  }
+}

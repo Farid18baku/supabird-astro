@@ -1,0 +1,5 @@
+node_modules
+dist
+*.tgz
+BUILD-LOG.md
+.env
